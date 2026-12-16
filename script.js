@@ -133,3 +133,26 @@ styleButtons.forEach(button => {
 if (iconSearch) {
     iconSearch.addEventListener('input', filterIcons);
 }
+
+// Iconen alfabetisch sorteren (A-Z)
+const iconGrid = document.querySelector('#icon-grid');
+
+if (iconGrid) {
+    const cards = Array.from(
+        iconGrid.querySelectorAll('.icon-card')
+    );
+
+    cards.sort((a, b) => {
+        const nameA = a.querySelector('span').textContent.trim();
+        const nameB = b.querySelector('span').textContent.trim();
+
+        return nameA.localeCompare(nameB, 'nl', {
+            sensitivity: 'base',
+            numeric: true
+        });
+    });
+
+    cards.forEach(card => {
+        iconGrid.appendChild(card);
+    });
+}
