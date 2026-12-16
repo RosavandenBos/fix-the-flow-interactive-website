@@ -36,3 +36,29 @@ document.addEventListener('keydown', function(event) {
     }
 
 });
+
+let filterToggle = document.querySelector('#filter-toggle');
+let filterMenu = document.querySelector('#filter-menu');
+
+filterToggle.addEventListener('click', function() {
+    filterMenu.classList.toggle('open');
+
+    let menuOpen = filterMenu.classList.contains('open');
+    filterToggle.setAttribute('aria-expanded', menuOpen);
+});
+
+// Sluiten wanneer je buiten de pop-up klikt
+document.addEventListener('click', function(event) {
+    if (!filterMenu.contains(event.target)) {
+        filterMenu.classList.remove('open');
+        filterToggle.setAttribute('aria-expanded', 'false');
+    }
+});
+
+// Sluiten met Escape
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        filterMenu.classList.remove('open');
+        filterToggle.setAttribute('aria-expanded', 'false');
+    }
+});

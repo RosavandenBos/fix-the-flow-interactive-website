@@ -222,40 +222,89 @@ body {
    FILTERS
    ======================================== */
 
-.filter-group {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
+.filter-menu {
+    position: relative;
+    display: inline-block;
     margin-bottom: 0.75rem;
+}
 
-    @media (max-width: 600px) {
-        display: block;
+/* Filterknop */
+
+.filter-toggle {
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--accent-color-light);
+    border-radius: 4px;
+    background: var(--background);
+    color: var(--primary-text);
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+
+    &:hover,
+    .filter-menu.open & {
+        background: var(--accent-color);
+        border-color: var(--accent-color);
+        color: white;
     }
 }
 
+/* Pijltje */
+
+.filter-arrow {
+    display: inline-block;
+    margin-left: 0.5rem;
+    transition: transform 0.2s ease;
+}
+
+.filter-menu.open .filter-arrow {
+    transform: rotate(180deg);
+}
+
+/* Pop-up venster */
+
+.filter-panel {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    z-index: 20;
+    width: min(500px, calc(100vw - 2rem));
+    padding: 1.25rem;
+    background: var(--background);
+    border: 1px solid var(--accent-color-lighter);
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+}
+
+.filter-menu.open .filter-panel {
+    display: block;
+}
+
+/* Filtergroepen */
+
+.filter-group {
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.filter-group:last-child {
+    margin-bottom: 0;
+}
+
 .filter-label {
-    min-width: 3rem;
-    padding-top: 0.45rem;
+    display: block;
+    margin-bottom: 0.6rem;
     font-size: 0.85rem;
     font-weight: bold;
-
-    @media (max-width: 600px) {
-        display: block;
-        margin-bottom: 0.4rem;
-    }
 }
 
 .filter-list {
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
-
-    @media (max-width: 600px) {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        padding-bottom: 0.5rem;
-    }
 }
+
+/* Filteropties */
 
 .filter-button {
     padding: 0.4rem 0.75rem;
@@ -272,10 +321,6 @@ body {
         background: var(--accent-color);
         border-color: var(--accent-color);
         color: white;
-    }
-
-    @media (max-width: 600px) {
-        flex: 0 0 auto;
     }
 }
 

@@ -83,30 +83,43 @@
                 <input type="search" id="icon-search" placeholder="Zoek een icoon..." aria-label="Zoek een icoon">
             </label>
 
-            <!-- Categorieën -->
-            <div class="filter-group">
-                <span class="filter-label">Categorie</span>
-                <div class="filter-list" id="category-filters">
-                    <button class="filter-button active" data-category="Alles">Alles</button>
-                    <button class="filter-button" data-category="Bestuur">Bestuur</button>
-                    <button class="filter-button" data-category="Gebouwen">Gebouwen</button>
-                    <button class="filter-button" data-category="Buitenruimte">Buitenruimte</button>
-                    <button class="filter-button" data-category="Verkeer">Verkeer</button>
-                    <button class="filter-button" data-category="Afval">Afval</button>
-                    <button class="filter-button" data-category="Zorg">Zorg</button>
-                    <button class="filter-button" data-category="Onderwijs">Onderwijs</button>
-                    <button class="filter-button" data-category="Cultuur">Cultuur</button>
-                </div>
-            </div>
+            <!-- Filterknop -->
+            <div class="filter-menu" id="filter-menu">
 
-            <!-- Stijlen -->
-            <div class="filter-group">
-                <span class="filter-label">Stijl</span>
-                <div class="filter-list" id="style-filters">
-                    <button class="filter-button active" data-style="Line">Line</button>
-                    <button class="filter-button" data-style="Fill">Fill</button>
-                    <button class="filter-button" data-style="Regular">Regular</button>
-                    <button class="filter-button" data-style="Regular diapositive">Diapositive</button>
+                <button class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filter-panel">
+                    Filters <span class="filter-arrow">⌄</span>
+                </button>
+
+                <!-- Pop-up filtervenster -->
+                <div class="filter-panel" id="filter-panel">
+
+                    <div class="filter-group">
+                        <h3 class="filter-label">Categorie</h3>
+
+                        <div class="filter-list" id="category-filters">
+                            <button class="filter-button active" data-category="Alles">Alles</button>
+                            <button class="filter-button" data-category="Bestuur">Bestuur</button>
+                            <button class="filter-button" data-category="Gebouwen">Gebouwen</button>
+                            <button class="filter-button" data-category="Buitenruimte">Buitenruimte</button>
+                            <button class="filter-button" data-category="Verkeer">Verkeer</button>
+                            <button class="filter-button" data-category="Afval">Afval</button>
+                            <button class="filter-button" data-category="Zorg">Zorg</button>
+                            <button class="filter-button" data-category="Onderwijs">Onderwijs</button>
+                            <button class="filter-button" data-category="Cultuur">Cultuur</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h3 class="filter-label">Vorm / stijl</h3>
+
+                        <div class="filter-list" id="style-filters">
+                            <button class="filter-button active" data-style="Line">Line</button>
+                            <button class="filter-button" data-style="Fill">Fill</button>
+                            <button class="filter-button" data-style="Regular">Regular</button>
+                            <button class="filter-button" data-style="Regular diapositive">Diapositive</button>
+                        </div>
+                    </div>
+
                 </div>
             </div>
 
