@@ -324,6 +324,14 @@ body {
     }
 }
 
+/* Filterknop blijft zichtbaar tijdens scrollen */
+.filter-menu {
+    position: sticky;
+    top: 20px;
+    z-index: 100;
+    align-self: flex-start;
+}
+
 
 /* ========================================
    RESULTATEN
