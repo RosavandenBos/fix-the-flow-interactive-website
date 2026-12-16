@@ -12,19 +12,29 @@
 body {
     margin: 0;
     font-family: var(--font-body);
-}
 
-/* Alle gewone tekst Arial */
-p, a, button, summary, li {
-    font-family: var(--font-body);
-}
+    /* Alle gewone tekst Arial */
+    & p,
+    & a,
+    & button,
+    & summary,
+    & li {
+        font-family: var(--font-body);
+    }
 
-/* Koppen Gelasio */
-h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-family);
+    /* Koppen Gelasio */
+    & h1,
+    & h2,
+    & h3,
+    & h4,
+    & h5,
+    & h6 {
+        font-family: var(--font-family);
+    }
 }
 
 /* Gelijke paginabreedte */
+
 .nav,
 .hero,
 .features,
@@ -42,49 +52,59 @@ h1, h2, h3, h4, h5, h6 {
    ======================================== */
 
 .header {
-    padding: 1.25rem 0;
     background-color: var(--accent-color-lighter);
+    padding: 1.25rem 0;
+
+    @media (max-width: 768px) {
+        padding: 1rem 0;
+    }
 }
 
 .nav {
-    width: calc(100% - 8rem);
-    max-width: 1520px;
-    margin: 0 auto;
     display: flex;
     align-items: center;
     gap: 1.5rem;
+
+    @media (max-width: 768px) {
+        gap: 0.5rem;
+    }
 }
 
 .logo {
     margin-right: auto;
-}
 
-.logo img {
-    width: 180px;
-    height: auto;
-    display: block;
+    & img {
+        width: 180px;
+        height: auto;
+        display: block;
+
+        @media (max-width: 768px) {
+            width: 140px;
+        }
+    }
 }
 
 .menu {
     position: relative;
 }
 
-.menu summary {
+.menu-button {
     padding: 0.75rem 1rem;
-    list-style: none;
     cursor: pointer;
+    font-family: var(--font-body);
 }
 
-.menu summary::-webkit-details-marker {
-    display: none;
-}
-
-.menu summary::after {
+.menu-button::after {
     content: "⌄";
     margin-left: 0.5rem;
 }
 
+.menu.open .menu-button::after {
+    content: "⌃";
+}
+
 .nav-list {
+    display: none;
     position: absolute;
     z-index: 10;
     top: calc(100% + 0.5rem);
@@ -98,13 +118,20 @@ h1, h2, h3, h4, h5, h6 {
     box-shadow: var(--shadow);
 }
 
-.nav-item a {
+/* Deze class wordt met JavaScript toegevoegd */
+.menu.open .nav-list {
     display: block;
-    padding: 0.75rem 1rem;
 }
 
-.nav-item a:hover {
-    background: var(--accent-color-lighter);
+.nav-item {
+    & a {
+        display: block;
+        padding: 0.75rem 1rem;
+
+        &:hover {
+            background: var(--accent-color-lighter);
+        }
+    }
 }
 
 .nav-download {
@@ -115,12 +142,16 @@ h1, h2, h3, h4, h5, h6 {
     border: 1px solid var(--accent-color);
     border-radius: 3px;
     text-decoration: none;
-}
 
-.nav-download:hover {
-    background: var(--accent-color-light);
-    border-color: var(--accent-color-light);
-    color: white;
+    &:hover {
+        background: var(--accent-color-light);
+        border-color: var(--accent-color-light);
+        color: white;
+    }
+
+    @media (max-width: 768px) {
+        padding: 0.6rem 1rem;
+    }
 }
 
 
@@ -134,6 +165,10 @@ h1, h2, h3, h4, h5, h6 {
     max-width: 1520px;
     margin-left: auto;
     margin-right: auto;
+
+    @media (max-width: 768px) {
+        width: calc(100% - 3rem);
+    }
 }
 
 
@@ -143,6 +178,21 @@ h1, h2, h3, h4, h5, h6 {
 
 .illustrations-hero {
     padding: 3rem 0 4rem;
+
+    & h1 {
+        max-width: 1200px;
+        margin: 0 0 1.5rem;
+        font-size: clamp(2.5rem, 4.2vw, 4.8rem);
+        line-height: 1.1;
+
+        @media (max-width: 768px) {
+            font-size: clamp(2rem, 9vw, 3rem);
+        }
+    }
+
+    @media (max-width: 768px) {
+        padding: 2.5rem 0 3rem;
+    }
 }
 
 .eyebrow {
@@ -154,13 +204,6 @@ h1, h2, h3, h4, h5, h6 {
     letter-spacing: 0.08em;
 }
 
-.illustrations-hero h1 {
-    max-width: 1200px;
-    margin: 0 0 1.5rem;
-    font-size: clamp(2.5rem, 4.2vw, 4.8rem);
-    line-height: 1.1;
-}
-
 .hero-description {
     max-width: 850px;
     margin-bottom: 2rem;
@@ -170,6 +213,10 @@ h1, h2, h3, h4, h5, h6 {
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
+
+    @media (max-width: 768px) {
+        gap: 0.75rem;
+    }
 }
 
 .button {
@@ -190,11 +237,13 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--accent-color);
 }
 
-.button-primary:hover,
-.button-secondary:hover {
-    background: var(--accent-color-light);
-    border-color: var(--accent-color-light);
-    color: white;
+.button-primary,
+.button-secondary {
+    &:hover {
+        background: var(--accent-color-light);
+        border-color: var(--accent-color-light);
+        color: white;
+    }
 }
 
 
@@ -209,16 +258,22 @@ h1, h2, h3, h4, h5, h6 {
     padding: 2.5rem 3rem;
     background: var(--accent-color-lighter);
     border-radius: 12px;
-}
 
-.illustration-intro h2 {
-    margin: 0 0 1rem;
-    font-size: var(--font-size-h2);
-}
+    & h2 {
+        margin: 0 0 1rem;
+        font-size: var(--font-size-h2);
+    }
 
-.illustration-intro p:not(.eyebrow) {
-    max-width: 1000px;
-    margin-bottom: 1rem;
+    & p:not(.eyebrow) {
+        max-width: 1000px;
+        margin-bottom: 1rem;
+    }
+
+    @media (max-width: 768px) {
+        width: calc(100% - 3rem);
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+    }
 }
 
 
@@ -228,25 +283,38 @@ h1, h2, h3, h4, h5, h6 {
 
 .illustration-gallery {
     padding: 1rem 0 4rem;
+
+    @media (max-width: 768px) {
+        padding: 1rem 0 3rem;
+    }
 }
 
 .section-heading {
     margin-bottom: 2rem;
-}
 
-.section-heading h2 {
-    margin: 0 0 0.75rem;
-    font-size: var(--font-size-h2);
-}
+    & h2 {
+        margin: 0 0 0.75rem;
+        font-size: var(--font-size-h2);
+    }
 
-.section-heading > p:last-child {
-    max-width: 650px;
+    & > p:last-child {
+        max-width: 650px;
+    }
 }
 
 .illustration-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
+
+    @media (max-width: 900px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
 }
 
 .illustration-card {
@@ -265,13 +333,13 @@ h1, h2, h3, h4, h5, h6 {
     aspect-ratio: 4 / 3;
     padding: 1rem;
     background: var(--background);
-}
 
-.illustration-image img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+    & img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
 }
 
 .illustration-card-content {
@@ -283,19 +351,21 @@ h1, h2, h3, h4, h5, h6 {
     gap: 0.75rem;
 }
 
-.illustration-card h3 {
-    margin: 0;
-    font-size: var(--font-size-h3);
-}
+.illustration-card {
+    & h3 {
+        margin: 0;
+        font-size: var(--font-size-h3);
+    }
 
-.illustration-card a {
-    margin-top: auto;
-    color: var(--accent-color);
-    font-weight: normal;
-}
+    & a {
+        margin-top: auto;
+        color: var(--accent-color);
+        font-weight: normal;
 
-.illustration-card a:hover {
-    color: var(--accent-color-light);
+        &:hover {
+            color: var(--accent-color-light);
+        }
+    }
 }
 
 
@@ -310,113 +380,51 @@ h1, h2, h3, h4, h5, h6 {
     gap: 4rem;
     background: var(--accent-color-lighter);
     color: var(--primary-text);
-}
 
-.footer-section h2 {
-    margin-bottom: 1rem;
-    font-size: var(--font-size-h3);
-    color: var(--primary-text);
-}
-
-.footer-section p {
-    max-width: 400px;
-    color: var(--primary-text);
-}
-
-.footer-section ul {
-    list-style: none;
-    padding: 0;
-}
-
-.footer-section li {
-    margin-bottom: 0.5rem;
-}
-
-.footer-section a,
-.footer-section p a {
-    color: var(--accent-color);
-    font-weight: normal;
-}
-
-.footer-section a:hover,
-.footer-section a:focus-visible {
-    color: var(--accent-color-light);
-}
-
-
-/* ========================================
-   RESPONSIVE
-   ======================================== */
-
-@media (max-width: 900px) {
-
-    .illustration-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .footer {
+    @media (max-width: 900px) {
         gap: 2rem;
     }
-}
 
-@media (max-width: 768px) {
-
-    .nav,
-    .illustrations-hero,
-    .illustration-gallery,
-    .illustration-intro {
-        width: calc(100% - 3rem);
-    }
-
-    .header {
-        padding: 1rem 0;
-    }
-
-    .nav {
-        gap: 0.5rem;
-    }
-
-    .logo img {
-        width: 140px;
-    }
-
-    .nav-download {
-        padding: 0.6rem 1rem;
-    }
-
-    .illustrations-hero {
-        padding: 2.5rem 0 3rem;
-    }
-
-    .illustrations-hero h1 {
-        font-size: clamp(2rem, 9vw, 3rem);
-    }
-
-    .hero-buttons {
-        gap: 0.75rem;
-    }
-
-    .illustration-intro {
-        padding: 1.5rem;
-        margin-bottom: 2rem;
-    }
-
-    .illustration-gallery {
-        padding: 1rem 0 3rem;
-    }
-
-    .illustration-grid {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
-
-    .footer {
+    @media (max-width: 768px) {
         padding: 3rem 1.5rem 1.5rem;
         grid-template-columns: 1fr;
         gap: 2rem;
     }
+}
 
-    .footer-section p {
-        max-width: none;
+.footer-section {
+    & h2 {
+        margin-bottom: 1rem;
+        font-size: var(--font-size-h3);
+        color: var(--primary-text);
+    }
+
+    & p {
+        max-width: 400px;
+        color: var(--primary-text);
+
+        @media (max-width: 768px) {
+            max-width: none;
+        }
+    }
+
+    & ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    & li {
+        margin-bottom: 0.5rem;
+    }
+
+    & a,
+    & p a {
+        color: var(--accent-color);
+        font-weight: normal;
+
+        &:hover,
+        &:focus-visible {
+            color: var(--accent-color-light);
+        }
     }
 }
