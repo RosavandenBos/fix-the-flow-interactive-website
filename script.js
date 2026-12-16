@@ -16,3 +16,23 @@ menuButton.addEventListener('click', function() {
     menuButton.setAttribute('aria-expanded', menuOpen);
 
 });
+
+// Sluit het menu wanneer je buiten het menu klikt
+document.addEventListener('click', function(event) {
+
+    if (!menu.contains(event.target)) {
+        menu.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+    }
+
+});
+
+// Sluit het menu met Escape
+document.addEventListener('keydown', function(event) {
+
+    if (event.key === 'Escape') {
+        menu.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+    }
+
+});
