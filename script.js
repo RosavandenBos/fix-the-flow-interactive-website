@@ -134,15 +134,44 @@ if (iconSearch) {
     iconSearch.addEventListener('input', filterIcons);
 }
 
-// Iconen alfabetisch sorteren (A-Z)
+
+// ========================================
+// ICONEN: DETAILPAGINA EN ALFABETISCHE VOLGORDE
+// ========================================
+
 const iconGrid = document.querySelector('#icon-grid');
 
 if (iconGrid) {
+
     const cards = Array.from(
         iconGrid.querySelectorAll('.icon-card')
     );
 
+    // 1. Ieder icoon een eigen detailpagina geven
+    cards.forEach(card => {
+
+        const svgPath = card.getAttribute('href');
+        const nameElement = card.querySelector('span');
+
+        if (!svgPath || !nameElement) return;
+
+        const iconName = nameElement.textContent.trim();
+
+        const detailUrl = new URL('icoon.html', window.location.href);
+
+        detailUrl.searchParams.set('naam', iconName);
+        detailUrl.searchParams.set('bestand', svgPath);
+
+        card.href = detailUrl.href;
+
+        // Voorkomen dat de browser de SVG direct downloadt
+        card.removeAttribute('download');
+    });
+
+
+    // 2. Iconen alfabetisch sorteren (A-Z)
     cards.sort((a, b) => {
+
         const nameA = a.querySelector('span').textContent.trim();
         const nameB = b.querySelector('span').textContent.trim();
 
@@ -150,9 +179,12 @@ if (iconGrid) {
             sensitivity: 'base',
             numeric: true
         });
+
     });
 
     cards.forEach(card => {
         iconGrid.appendChild(card);
     });
+
 }
+

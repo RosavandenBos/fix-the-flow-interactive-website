@@ -418,3 +418,215 @@ body {
     padding: 2rem 0;
     color: var(--secondary-text);
 }
+
+
+/* ========================================
+   DETAILPAGINA ICONEN
+   ======================================== */
+
+.detail-page {
+    max-width: 1100px;
+}
+
+/* Teruglink */
+
+.detail-back {
+    display: inline-block;
+    margin-bottom: 2rem;
+    color: var(--primary-text);
+    text-decoration: none;
+    font-size: 0.9rem;
+
+    &:hover {
+        color: var(--accent-color);
+    }
+}
+
+/* Titel */
+
+.detail-intro {
+    margin-bottom: 2rem;
+
+    & h1 {
+        margin: 0 0 0.5rem;
+        font-size: clamp(2rem, 4vw, 3rem);
+    }
+
+    & p {
+        color: var(--secondary-text);
+        font-size: 0.9rem;
+    }
+}
+
+/* Inhoud */
+
+.detail-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Grote preview */
+
+.detail-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 320px;
+    padding: 3rem;
+    background: var(--accent-color-lighter);
+    border: 1px solid var(--accent-color-lighter);
+    border-radius: 6px;
+
+    & img {
+        width: 180px;
+        height: 180px;
+        object-fit: contain;
+    }
+}
+
+/* Varianten */
+
+.detail-variants {
+    & h2 {
+        margin-bottom: 1rem;
+        font-size: 1.2rem;
+    }
+}
+
+.variant-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+
+    @media (max-width: 600px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.variant-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 1px solid var(--accent-color-lighter);
+    border-radius: 6px;
+    background: var(--background);
+    color: var(--primary-text);
+    font: inherit;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+
+    &:hover,
+    &.active {
+        border-color: var(--accent-color);
+        background: var(--accent-color-lighter);
+    }
+}
+
+.variant-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 110px;
+    padding: 1rem;
+    background: var(--accent-color-lighter);
+    border-radius: 6px;
+
+    & img {
+        width: 65px;
+        height: 65px;
+        object-fit: contain;
+    }
+}
+
+/* Downloadknoppen */
+
+.detail-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+
+    @media (max-width: 600px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.detail-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--accent-color-light);
+    border-radius: 6px;
+    background: var(--background);
+    color: var(--primary-text);
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover {
+        background: var(--accent-color-lighter);
+        border-color: var(--accent-color);
+    }
+}
+
+.primary-button {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    color: white;
+
+    &:hover {
+        background: var(--accent-color-light);
+        border-color: var(--accent-color-light);
+        color: white;
+    }
+}
+
+/* Informatie */
+
+.detail-information {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--accent-color-lighter);
+
+    & h2 {
+        margin-bottom: 0.75rem;
+        font-size: 1.4rem;
+    }
+
+    & p {
+        max-width: 750px;
+        margin-bottom: 1.5rem;
+    }
+}
+
+.information-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+
+    & div {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        padding: 1rem;
+        border: 1px solid var(--accent-color-lighter);
+        border-radius: 6px;
+    }
+
+    & span {
+        color: var(--secondary-text);
+        font-size: 0.8rem;
+    }
+
+    & strong {
+        font-weight: normal;
+    }
+
+    @media (max-width: 600px) {
+        grid-template-columns: 1fr;
+    }
+}

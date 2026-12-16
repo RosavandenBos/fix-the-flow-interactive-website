@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Icoon | GemeentenIconen</title>
+
+    <!-- Gezamenlijke externe stylesheet -->
+    <link rel="stylesheet" href="https://sophieediepenmaat.github.io/look-and-feel-styleguide/styleguide.css">
+
+    <!-- Bestaande stylesheet -->
+    <link rel="stylesheet" href="styles/iconen.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+
+            <a href="index.html" class="logo">
+                <img src="assets/logo.svg" alt="GemeentenIconen">
+            </a>
+
+            <div class="menu">
+                <button class="menu-button" aria-expanded="false">
+                    Menu
+                </button>
+
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="iconen.html">Iconen</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="illustraties.html">Illustraties</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="doe-mee.html">Doe mee</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="rechtenvrij.html">Rechtenvrij</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="credits.html">Credits</a>
+                    </li>
+                </ul>
+            </div>
+
+            <a href="iconen.html" class="nav-download">
+                Bekijk iconen
+            </a>
+
+        </nav>
+    </header>
+
+    <main class="icon-page detail-page">
+
+        <!-- Terug naar overzicht -->
+        <a href="iconen.html" class="detail-back">
+            ← Terug naar alle iconen
+        </a>
+
+        <!-- Titel -->
+        <section class="detail-intro">
+            <h1 id="icon-title">Icoon</h1>
+            <p id="icon-filename">Bestandsnaam.svg</p>
+        </section>
+
+        <!-- Icoon en downloads -->
+        <section class="detail-content">
+
+            <!-- Preview -->
+            <div class="detail-preview">
+                <img id="icon-preview" src="" alt="">
+            </div>
+
+            <!-- Varianten -->
+            <div class="detail-variants">
+                <h2>Kies een variant</h2>
+
+                <div class="variant-grid">
+
+                    <button class="variant-button active" data-style="Line">
+                        <span class="variant-image">
+                            <img id="preview-line" src="" alt="">
+                        </span>
+                        Line
+                    </button>
+
+                    <button class="variant-button" data-style="Fill">
+                        <span class="variant-image">
+                            <img id="preview-fill" src="" alt="">
+                        </span>
+                        Fill
+                    </button>
+
+                    <button class="variant-button" data-style="Regular">
+                        <span class="variant-image">
+                            <img id="preview-regular" src="" alt="">
+                        </span>
+                        Regular
+                    </button>
+
+                    <button class="variant-button" data-style="Regular diapositive">
+                        <span class="variant-image">
+                            <img id="preview-diapositive" src="" alt="">
+                        </span>
+                        Diapositive
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- Downloadknoppen -->
+            <div class="detail-actions">
+
+                <a id="download-svg" class="detail-button primary-button" href="" download>
+                    ↓ Download SVG
+                </a>
+
+                <button id="copy-svg" class="detail-button">
+                    Kopieer SVG
+                </button>
+
+                <button id="copy-name" class="detail-button">
+                    Kopieer naam
+                </button>
+
+            </div>
+
+            <!-- Informatie -->
+            <section class="detail-information">
+                <h2>Over dit icoon</h2>
+
+                <p>
+                    Dit icoon is onderdeel van de open en rechtenvrije
+                    iconenset van GemeentenIconen.
+                </p>
+
+                <div class="information-grid">
+
+                    <div>
+                        <span>Naam</span>
+                        <strong id="info-name">-</strong>
+                    </div>
+
+                    <div>
+                        <span>Bestandstype</span>
+                        <strong>SVG</strong>
+                    </div>
+
+                    <div>
+                        <span>Beschikbare varianten</span>
+                        <strong>4 varianten</strong>
+                    </div>
+
+                    <div>
+                        <span>Licentie</span>
+                        <strong>CC0 – Publiek domein</strong>
+                    </div>
+
+                </div>
+            </section>
+
+        </section>
+
+    </main>
+
+    <script src="icoon.js"></script>
+
+</body>
+</html>
