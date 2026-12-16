@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="nl">
 
@@ -165,6 +164,58 @@
                 </div>
             </section>
 
+            <!-- Feedback over het icoon -->
+            <section class="detail-feedback">
+
+                <div class="feedback-intro">
+                    <h2>Heb je feedback over dit icoon?</h2>
+                    <p>
+                        Samen maken we de iconenset beter.
+                        Laat ons weten wat je van dit icoon vindt!
+                    </p>
+                </div>
+
+                <button type="button" class="detail-button" id="feedback-toggle">
+                    Geef feedback over dit icoon
+                </button>
+
+                <form id="feedback-form" hidden>
+
+                    <p class="feedback-icon-name">
+                        Feedback over: <strong id="feedback-icon-name"></strong>
+                    </p>
+
+                    <label for="feedback-type">
+                        Waar gaat je feedback over?
+                    </label>
+
+                    <select id="feedback-type" required>
+                        <option value="">Maak een keuze</option>
+                        <option value="Onduidelijk icoon">Het icoon is onduidelijk</option>
+                        <option value="Fout in icoon">Er klopt iets niet</option>
+                        <option value="Verbetering">Ik heb een verbeteridee</option>
+                        <option value="Anders">Anders</option>
+                    </select>
+
+                    <label for="feedback-message">
+                        Je feedback
+                    </label>
+
+                    <textarea id="feedback-message" rows="4" placeholder="Vertel ons wat je vindt..."
+                        required></textarea>
+
+                    <button type="submit" class="detail-button primary-button">
+                        Verstuur feedback
+                    </button>
+
+                </form>
+
+                <p id="feedback-success" hidden>
+                    Bedankt voor je feedback! Je helpt ons de iconenset te verbeteren.
+                </p>
+
+            </section>
+
         </section>
 
     </main>
@@ -172,4 +223,5 @@
     <script src="icoon.js"></script>
 
 </body>
+
 </html>

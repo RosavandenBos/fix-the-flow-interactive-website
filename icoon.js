@@ -150,3 +150,50 @@ if (menuButton && menu) {
         }
     });
 }
+
+
+// ========================================
+// FEEDBACKFORMULIER
+// ========================================
+
+const feedbackToggle = document.querySelector('#feedback-toggle');
+const feedbackForm = document.querySelector('#feedback-form');
+const feedbackSuccess = document.querySelector('#feedback-success');
+const feedbackIconName = document.querySelector('#feedback-icon-name');
+
+if (feedbackToggle && feedbackForm) {
+
+    // Naam van het icoon invullen
+    feedbackIconName.textContent = iconName || 'Onbekend';
+
+    // Formulier openen en sluiten
+    feedbackToggle.addEventListener('click', () => {
+
+        feedbackForm.hidden = !feedbackForm.hidden;
+
+        feedbackToggle.textContent = feedbackForm.hidden
+            ? 'Geef feedback over dit icoon'
+            : 'Formulier sluiten';
+
+    });
+
+    // Feedbackformulier verwerken
+    feedbackForm.addEventListener('submit', event => {
+
+        event.preventDefault();
+
+        const feedback = {
+            icoon: iconName,
+            type: document.querySelector('#feedback-type').value,
+            bericht: document.querySelector('#feedback-message').value
+        };
+
+        console.log('Ingezonden feedback:', feedback);
+
+        feedbackForm.hidden = true;
+        feedbackToggle.hidden = true;
+        feedbackSuccess.hidden = false;
+
+    });
+
+}
