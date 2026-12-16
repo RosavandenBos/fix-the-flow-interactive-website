@@ -1,0 +1,379 @@
+/* ========================================
+   HOMEPAGE
+   ======================================== */
+
+/* ALGEMEEN */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+
+    /* Alle gewone tekst Arial */
+    & p,
+    & a,
+    & button,
+    & summary,
+    & li {
+        font-family: var(--font-body);
+    }
+
+    /* Koppen Gelasio */
+    & h1,
+    & h2,
+    & h3,
+    & h4,
+    & h5,
+    & h6 {
+        font-family: var(--font-family);
+    }
+}
+
+/* Gelijke paginabreedte */
+
+.nav,
+.hero,
+.features,
+.content-options,
+.download-options {
+    width: calc(100% - 8rem);
+    max-width: 1520px;
+    margin-left: auto;
+    margin-right: auto;
+
+    @media (max-width: 768px) {
+        width: calc(100% - 3rem);
+    }
+}
+
+
+/* ========================================
+   HEADER
+   ======================================== */
+
+.header {
+    background-color: var(--accent-color-lighter);
+    padding: 1.25rem 0;
+
+    @media (max-width: 768px) {
+        padding: 1rem 0;
+    }
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+
+    @media (max-width: 768px) {
+        gap: 0.5rem;
+    }
+}
+
+.logo {
+    margin-right: auto;
+
+    & img {
+        width: 180px;
+        height: auto;
+        display: block;
+
+        @media (max-width: 768px) {
+            width: 140px;
+        }
+    }
+}
+
+.menu {
+    position: relative;
+}
+
+.menu-button {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    font-family: var(--font-body);
+}
+
+.menu-button::after {
+    content: "⌄";
+    margin-left: 0.5rem;
+}
+
+.menu.open .menu-button::after {
+    content: "⌃";
+}
+
+.nav-list {
+    display: none;
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + 0.5rem);
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 200px;
+    padding: 0.75rem;
+    list-style: none;
+    background: var(--background);
+    border-radius: 3px;
+    box-shadow: var(--shadow);
+}
+
+/* Deze class wordt met JavaScript toegevoegd */
+.menu.open .nav-list {
+    display: block;
+}
+
+.nav-item {
+    & a {
+        display: block;
+        padding: 0.75rem 1rem;
+
+        &:hover {
+            background: var(--accent-color-lighter);
+        }
+    }
+}
+
+.nav-download {
+    display: inline-block;
+    padding: 10px 16px;
+    background: var(--accent-color);
+    color: white;
+    border: 1px solid var(--accent-color);
+    border-radius: 3px;
+    text-decoration: none;
+
+    &:hover {
+        background: var(--accent-color-light);
+        border-color: var(--accent-color-light);
+        color: white;
+    }
+
+    @media (max-width: 768px) {
+        padding: 0.6rem 1rem;
+    }
+}
+
+
+/* ========================================
+   HERO
+   ======================================== */
+
+.hero {
+    padding: 1.5rem 0 2rem;
+
+    & h1 {
+        font-size: clamp(2.5rem, 4.2vw, 4.8rem);
+        line-height: 1.08;
+        max-width: 1400px;
+        text-wrap: balance;
+
+        & span {
+            color: var(--accent-color);
+        }
+
+        @media (max-width: 768px) {
+            font-size: clamp(2rem, 10vw, 3rem);
+        }
+    }
+
+    & p {
+        max-width: 800px;
+    }
+
+    @media (max-width: 768px) {
+        padding: 2rem 0;
+    }
+}
+
+/* ========================================
+   KENMERKEN
+   ======================================== */
+
+.features {
+    padding: 2rem 0;
+    display: flex;
+    gap: 2rem;
+
+    & article {
+        width: 155px;
+        height: 155px;
+        flex: 0 0 155px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: var(--accent-color-lighter);
+        border-radius: 50%;
+        text-align: center;
+    }
+
+    & h2 {
+        font-size: 2rem;
+        margin: 0;
+    }
+
+    @media (max-width: 768px) {
+        padding: 2rem 0;
+        display: grid;
+        grid-template-columns: repeat(2, 140px);
+        justify-content: center;
+        gap: 1.5rem;
+    }
+}
+
+
+/* ========================================
+   ICONEN EN ILLUSTRATIES
+   ======================================== */
+
+.content-options {
+    padding: 2rem 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+
+    & article {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        background: var(--background);
+        border-radius: 12px;
+    }
+
+    & img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+
+        @media (max-width: 768px) {
+            height: 220px;
+        }
+    }
+
+    & h2 {
+        font-size: var(--font-size-h2);
+    }
+
+    @media (max-width: 768px) {
+        padding: 3rem 0;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+.option-text {
+    padding: 0.75rem 2rem 2rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    /* Knoppen in de grote kaarten */
+    & a {
+        display: inline-block;
+        align-self: flex-start;
+        margin-top: auto;
+        padding: 10px 16px;
+        background: var(--accent-color);
+        color: white;
+        border: 1px solid var(--accent-color);
+        border-radius: 3px;
+        text-decoration: none;
+
+        &:hover {
+            background: var(--accent-color-light);
+            border-color: var(--accent-color-light);
+            color: white;
+        }
+    }
+}
+
+
+/* ========================================
+   DOWNLOADMOGELIJKHEDEN
+   ======================================== */
+
+.download-options {
+    padding: 4rem 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+
+    & h2 {
+        grid-column: 1 / -1;
+        font-size: var(--font-size-h2);
+    }
+
+    & article {
+        padding: 2rem;
+        background: var(--accent-color-lighter);
+        border-radius: 12px;
+    }
+
+    @media (max-width: 768px) {
+        padding: 3rem 0;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+
+        &>h2,
+        &>p {
+            grid-column: 1;
+        }
+    }
+}
+
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+.footer {
+    padding: 4rem max(4rem, calc((100% - 1520px) / 2)) 2rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 4rem;
+    background-color: var(--accent-color-lighter);
+    color: var(--primary-text);
+
+    @media (max-width: 768px) {
+        padding: 3rem 1.5rem 1.5rem;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
+
+.footer-section {
+    & h2 {
+        font-size: var(--font-size-h3);
+        color: var(--primary-text);
+        margin-bottom: 0;
+
+        @media (max-width: 768px) {
+            margin-bottom: 0.75rem;
+        }
+    }
+
+    & p {
+        color: var(--primary-text);
+
+        @media (max-width: 768px) {
+            max-width: none;
+        }
+    }
+
+    & ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    & a {
+        color: var(--accent-color);
+
+        &:hover {
+            color: var(--accent-color-light);
+        }
+    }
+}
