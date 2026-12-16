@@ -1,4 +1,3 @@
-
 /* ========================================
    ILLUSTRATIES PAGINA
    ======================================== */
@@ -297,7 +296,7 @@ body {
         font-size: var(--font-size-h2);
     }
 
-    & > p:last-child {
+    &>p:last-child {
         max-width: 650px;
     }
 }
